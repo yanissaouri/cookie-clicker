@@ -13,7 +13,7 @@ public class UserService {
     @Autowired
     private UserRepository userRepository;
 
-    public List<User> getAllUser(){
+    public Iterable<User> getAllUser(){
         return userRepository.findAll();
     }
 }
