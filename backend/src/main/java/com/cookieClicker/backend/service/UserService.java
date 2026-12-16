@@ -17,12 +17,30 @@ public class UserService {
         return userRepository.findAll();
     }
 
-    public User findById(long id){
+    public User findById(Long id){
         return userRepository.findById(id).orElseThrow(
-                () -> new RuntimeException("No adventurer found with this id " + id));
+                () -> new RuntimeException("No users found with this id " + id));
     }
 
     public User createUser(User user){
         return userRepository.save(user);
+    }
+
+    public User updateUser(Long id, User user){
+        User existingUser = userRepository.findById(id).orElseThrow(
+                () -> new RuntimeException("No users found with this id xx " + id));
+        existingUser.setPseudo(user.getPseudo());
+        existingUser.setCookieCount(user.getCookieCount());
+        existingUser.setCookieMax(user.getCookieMax());
+        existingUser.setAutoClickUpgradeLevel(user.getAutoClickUpgradeLevel());
+        existingUser.setClickMultiplierUpgradeLevel(user.getClickMultiplierUpgradeLevel());
+        return userRepository.save(existingUser);
+    }
+
+    public User deleteUser(Long id){
+        User existingUser = userRepository.findById(id).orElseThrow(
+                () -> new RuntimeException("No users found with this id " + id));
+        userRepository.delete(existingUser);
+        return existingUser;
     }
 }

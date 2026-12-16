@@ -7,7 +7,7 @@ import org.springframework.data.relational.core.mapping.Table;
 @Table("users")
 public class User {
     @Id
-    private long id;
+    private Long id;
     private String pseudo;
     private long cookieCount;
     private long cookieMax;
@@ -16,7 +16,7 @@ public class User {
 
 
     //getters
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
@@ -41,7 +41,7 @@ public class User {
     }
 
     //setters
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
